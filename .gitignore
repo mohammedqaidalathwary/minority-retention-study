@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+
+# Local data and runtime state
+data/raw/
+data/processed/
+data/external/
+*.parquet
+*.feather
+*.pkl
+*.pickle
+*.joblib
+
+# Generated study outputs are retained locally and organized under results/.
+# Commit selected, documented research artifacts deliberately when appropriate.
+results/**/*
+!results/**/README.md
+
+# Runtime and temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
