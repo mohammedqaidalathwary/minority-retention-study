@@ -1,26 +1,37 @@
 # Study Overview
 
-## Full title
+## Title
 
-Structured versus Random Minority-Class Retention in Imbalanced Tabular Classification: A Family-Level Development–Confirmation Study with Threshold Control and Equivalence Testing
+Which Positives Should Be Kept? Structured versus Random Retention under a Fixed Minority-Instance Budget
 
-## Research objective
+## Research question
 
-The study examines whether structured selection of minority-class observations changes generalization performance relative to random retention when the retained minority-class sample size is held constant.
+When a fixed, limited number of minority-class observations can be retained for training, does selecting those observations by a structural criterion improve generalization compared with retaining the same number at random?
 
-## Comparative framework
+## Experimental conditions
 
-Structured retention strategies are evaluated against a paired random-retention control. Matching retained minority-class counts isolates the contribution associated with the selection strategy from differences attributable solely to sample size.
+The study compares:
+- RANDOM: paired random-retention reference;
+- REPRESENTATIVE: selection based on representativeness;
+- BOUNDARY: selection based on boundary proximity;
+- COVERAGE: selection intended to improve feature-space coverage.
 
-## Design principles
+The learners are Logistic Regression (LR) and HistGradientBoosting (HGB). The minority-instance budgets are 20, 50, and 100. Balanced accuracy is the primary outcome, evaluated under the registered prior-based threshold.
 
-1. **Family-level independence:** source-family membership defines the unit used to separate development and confirmation data and to structure inference.
-2. **Threshold control:** the principal balanced-accuracy threshold is derived from the class prior in the training data. Alternative threshold settings are retained as diagnostic analyses.
-3. **Stage separation:** development and confirmation are distinct analytical stages, with confirmation governed by the locked protocol.
-4. **Paired comparison:** structured and random conditions are compared under matched retention counts.
-5. **Reproducibility:** computational settings, data registries, partitions, and analysis specifications are recorded and fingerprinted.
-6. **Equivalence-aware inference:** interpretation distinguishes evidence of difference, evidence compatible with equivalence under the prespecified margin, and inconclusive evidence.
+## Dataset population and inferential unit
 
-## Scope
+The final cohort contains 68 eligible binary tabular datasets grouped into 48 independent source families. Source family is the inferential unit. Twelve families form the development partition and 36 form the independent confirmation partition.
 
-The study concerns imbalanced tabular classification and the generalization behavior of minority-class retention strategies. Claims are restricted to the evaluated datasets, model configurations, retention conditions, threshold rules, and inferential design.
+## Development and confirmation
+
+Development data are used to derive learner-specific equivalence margins from the random-retention learning curve. The confirmation analysis evaluates the structured strategies against the paired RANDOM condition under the locked protocol. The preregistered protocol and the confirmatory results are separately archived on Zenodo.
+
+## Confirmatory findings
+
+REPRESENTATIVE and BOUNDARY were inferior to RANDOM for both learners. COVERAGE was inconclusive for LR and equivalent to RANDOM within the registered margin for HGB. The manipulation checks confirmed the intended selection properties of all three structured strategies.
+
+## Persistent records
+
+- Confirmatory results and reproducibility package: https://doi.org/10.5281/zenodo.25626172
+- Preregistered protocol: https://doi.org/10.5281/zenodo.25620062
+- Protocol lock SHA-256: `3401303ab008da775ad5c820694b45428f853575f76db270426f66cbd07d685b`
