@@ -1,26 +1,27 @@
-# Data Management
+# Data Provenance and Management
 
-## Data provenance
+## Dataset source
 
-The study population is assembled from the sources and eligibility rules implemented in the executable protocol. Dataset identifiers, source-family assignments, eligibility decisions, and partition membership are represented through the study registries.
+The study cohort was acquired from OpenML under the eligibility and exclusion rules implemented in the registered notebook. The complete OpenML listing snapshot, cohort table, exclusions, and source-family linkage records are included in the results archive deposited at Zenodo.
 
-## Data separation
+## Cohort
 
-Raw and processed datasets are kept outside version control by default. The repository stores documentation and code required to describe and reproduce the data workflow; it does not treat locally cached dataset files as source-controlled research artifacts.
+The final cohort contains 68 eligible binary tabular datasets grouped into 48 independent source families. The partition is performed at family level: 12 development families and 36 confirmation families.
 
-## Identity and lineage
+## Provenance records
 
-Dataset identity and source-family lineage must be preserved throughout acquisition, preprocessing, retention, model evaluation, and analysis. Family-level partition assignments are recorded to support independence between development and confirmation.
+The archived package contains:
+- `openml_listing_snapshot.json`: acquisition-frame snapshot;
+- `candidate_cohort.csv` and `cohort.csv`: cohort records;
+- `exclusions.csv`: exclusion decisions;
+- `family_links.csv`: source-family linkage evidence;
+- `partition.csv`: family-level development/confirmation assignments;
+- `protocol_record.json`: configuration, data hashes, family assignments, partition, and lock metadata.
 
-## Transformations
+## Data handling
 
-Preprocessing transformations are fitted using the appropriate training data only and then applied to the corresponding evaluation data. Transformation settings and category-handling rules are governed by the executable protocol.
+The repository does not redistribute the underlying OpenML datasets as a separate collection. Dataset identifiers and provenance are preserved, and datasets remain available from their original sources subject to those sources' access terms.
 
-## Storage conventions
+## Complete archive
 
-- `data/raw/`: locally acquired source data, excluded from version control.
-- `data/processed/`: locally derived data, excluded from version control.
-- `data/external/`: locally maintained external data files, excluded from version control.
-- `results/`: generated study records and analytical outputs.
-
-Dataset redistribution must follow the terms and access conditions of each original source.
+The full provenance and result package is available at https://doi.org/10.5281/zenodo.25626172.
