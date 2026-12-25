@@ -1,33 +1,38 @@
-# Study Protocol
+# Registered Study Protocol
+
+The authoritative protocol is deposited at [Zenodo: 10.5281/zenodo.25620062](https://doi.org/10.5281/zenodo.25620062). Its protocol record and notebook are preserved in that registration.
 
 ## Design
 
-The study uses a family-level development–confirmation design to compare structured minority-class retention strategies with a random-retention control. The source-family is the inferential unit. Related datasets assigned to the same source-family are kept within the same study partition.
+A paired, repeated stratified hold-out experiment compares three structured minority-instance retention strategies with RANDOM retention at identical minority-instance budgets. The source family is the inferential unit.
 
-## Retention comparison
+## Conditions and learners
 
-For each eligible dataset and retention condition, the structured strategy and random control retain the same number of minority-class observations. This paired construction makes retained sample size comparable across conditions.
+- Strategies: RANDOM, REPRESENTATIVE, BOUNDARY, COVERAGE.
+- Learners: Logistic Regression (LR) and HistGradientBoosting (HGB).
+- Minority-instance budgets: 20, 50, and 100.
+- Primary outcome: balanced accuracy under the registered prior-based threshold.
 
-The strategy definitions and retention levels are specified in the executable study configuration. Sensitivity conditions are distinguished from primary analyses in the protocol configuration.
+## Cohort and partition
 
-## Threshold control
+The final cohort contains 68 eligible datasets in 48 independent source families. The family-level partition comprises 12 development families and 36 confirmation families. Related datasets are assigned to the same partition.
 
-The principal balanced-accuracy threshold is the minority-class prior estimated from the training partition, denoted by \(t_{BA}=\pi_c\). The fixed 0.5 threshold and nested threshold selection are diagnostic conditions and are not substitutes for the principal threshold rule.
+## Development-derived equivalence margins
 
-Threshold selection and model fitting must respect the training/evaluation boundary. Evaluation data are not used to select thresholds or fit preprocessing transformations.
+The development stage uses RANDOM-only learning-curve contrasts to derive separate equivalence margins for LR and HGB. The registered margins are:
+- LR: 0.007129551038402885 (one-sided bootstrap lower bound: 0.006072173492143322).
+- HGB: 0.01994993973346918 (one-sided bootstrap lower bound: 0.011959630925498602).
 
-## Development and confirmation
+Both margins passed the registered defensibility criterion on 12 development families.
 
-Development and confirmation are separated at source-family level. Development is used for protocol-governed development analyses and generation of the protocol-lock record. Confirmation uses the locked configuration and its associated fingerprint. A confirmation run must verify the expected lock digest before confirmatory inference proceeds.
+## Confirmatory inference
 
-## Models and computational configuration
-
-The executable notebook and its configuration are authoritative for model parameters, preprocessing, random seeds, retention strategy definitions, eligibility gates, and analysis settings. The dependency versions are recorded in the repository-level `requirements.txt`.
-
-## Statistical interpretation
-
-The analysis reports paired contrasts and applies the prespecified equivalence-testing procedure and multiplicity adjustment. The equivalence margin and sensitivity margins are governed by the registered protocol. Results are classified according to the inferential procedure; failure to reject a difference is not, by itself, evidence of equivalence.
+The primary estimand averages paired structured-minus-random balanced-accuracy contrasts over the three budgets at the family level. The twelve superiority and equivalence hypotheses (three strategies × two learners × two test types) are adjusted jointly using Holm's procedure at alpha 0.05. Budget-specific contrasts and other analyses are reported as secondary or descriptive results according to the registered analysis plan.
 
 ## Protocol integrity
 
-The protocol lock records fingerprints for the relevant code, configuration, data and family registries, partition assignments, randomization settings, and analysis specification. Any mismatch between the expected and observed lock state invalidates execution under that lock and must be resolved before confirmatory analysis.
+- Lock timestamp: `2026-12-25T03:53:40.840589+00:00`
+- Protocol SHA-256: `3401303ab008da775ad5c820694b45428f853575f76db270426f66cbd07d685b`
+- Notebook source SHA-256: `363810c63f6c90482b4cca5db64a5d98a87b24a65a9da9ee2737bc84d53df92f`
+- Preregistration DOI: https://doi.org/10.5281/zenodo.25620062
+- Results DOI: https://doi.org/10.5281/zenodo.25626172
