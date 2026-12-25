@@ -1,27 +1,29 @@
-# Reproducibility and Integrity
+# Reproducibility and Integrity Records
 
-## Reproducibility records
+## Persistent research records
 
-A reproducible run is identified by its code version, dependency versions, configuration, data population, source-family registry, partition assignments, randomization settings, and analysis specification.
+- Preregistered protocol: https://doi.org/10.5281/zenodo.25620062
+- Confirmatory results and complete reproducibility package: https://doi.org/10.5281/zenodo.25626172
 
-## Protocol lock
+## Protocol identity
 
-The development-stage protocol record and configuration lock establish the computational specification used for confirmation. The lock digest is supplied to the confirmation execution through `STUDY_LOCK_SHA256`.
+- Protocol SHA-256: `3401303ab008da775ad5c820694b45428f853575f76db270426f66cbd07d685b`
+- Notebook source SHA-256: `363810c63f6c90482b4cca5db64a5d98a87b24a65a9da9ee2737bc84d53df92f`
+- Lock timestamp: `2026-12-25T03:53:40.840589+00:00`
+- External registration: `10.5281/zenodo.25620062`
 
-## Integrity manifests
+## Results package integrity
 
-SHA-256 manifests provide file-level integrity checks for the generated artifacts. Preserve the manifests with the outputs they describe. A manifest should be regenerated only as part of a documented execution or artifact-management operation.
+The complete results archive is `retention_study_20261225T024841Z.zip`, deposited in the results Zenodo record. Its SHA-256 is:
 
-## Confirmation requirements
+`cdecc1792c83726c98c58999b2ad4473705f9ee0dd7f36ec8474134fb0d0695f`
 
-Before confirmatory inference, verify:
-- the expected protocol-lock digest;
-- consistency of the code and configuration fingerprints;
-- consistency of the dataset and source-family registries;
-- consistency of the development/confirmation partition;
-- the expected dependency environment;
-- completeness and integrity of required run artifacts.
+The archive contains 28 files, including confirmatory and development result tables, selection diagnostics, cohort and partition records, family links, OpenML listing snapshot, exclusions, analysis tables, figures, protocol record, and external registration metadata.
 
-## Evidence hierarchy
+## Recorded computational environment
 
-Empirical claims must be supported by the corresponding OpenML execution records and confirmatory outputs. Synthetic-profile and mocked-path checks support technical validation of computational behavior; they do not constitute empirical evidence for the study hypotheses.
+The protocol record captures the execution environment, including Python 3.13.18, NumPy 2.4.6, pandas 2.2.3, SciPy 1.16.3, scikit-learn 1.6.1, and joblib 1.6.0.
+
+## Interpretation
+
+The primary conclusions are based on the registered family-level confirmatory analysis. The deposited tables and analysis records provide the corresponding numerical outputs and provenance.
