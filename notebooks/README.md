@@ -1,7 +1,12 @@
-# Notebooks
+# Study Notebook
 
-This directory contains the executable computational notebook associated with the study.
+The study's 38-cell executable notebook is titled:
 
-The notebook is the computational entry point for the documented workflow. Its protocol-defining cells, configuration, stage controls, and lock-generation logic should remain synchronized with the study protocol described in `docs/protocol.md`.
+`Minority_Budget_Retention_Study_48_Independent_Families_READY_FOR_COLAB.ipynb`
 
-Notebook outputs should be treated as run artifacts. Preserve the executed notebook alongside the corresponding execution metadata when a notebook snapshot is required for an auditable run. Do not edit protocol-defining cells after a protocol lock has been generated for a confirmation stage.
+Its source fingerprint is recorded in the protocol record:
+`363810c63f6c90482b4cca5db64a5d98a87b24a65a9da9ee2737bc84d53df92f`.
+
+The preregistered notebook and protocol record are preserved in [Zenodo record 10.5281/zenodo.25620062](https://doi.org/10.5281/zenodo.25620062). The complete confirmatory outputs and reproducibility archive are preserved in [Zenodo record 10.5281/zenodo.25626172](https://doi.org/10.5281/zenodo.25626172).
+
+The protocol-defining source is fixed by the registered fingerprint. The notebook should be executed as a complete workflow using the recorded configuration.
