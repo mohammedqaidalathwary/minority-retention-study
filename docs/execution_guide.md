@@ -1,35 +1,31 @@
-# Execution Guide
+# Execution and Results Archive
 
-## Computational entry point
+## Executable notebook
 
-Run the study through the executable notebook in `notebooks/` using the environment specified in `requirements.txt`.
+The study notebook is `Minority_Budget_Retention_Study_48_Independent_Families_READY_FOR_COLAB.ipynb`. The same 38-cell notebook source is preserved in the preregistration record under `protocol_notebook.ipynb`.
 
-## Execution stages
+## Registered execution design
 
-The workflow distinguishes the following profiles and stages through the notebook's execution settings:
+The notebook implements OpenML cohort acquisition, source-family linkage, the 12-family development and 36-family confirmation partition, model fitting, paired retention comparisons, manipulation checks, primary and secondary analyses, and output archiving. The protocol fingerprint covers the complete notebook source.
 
-- **Synthetic profile:** technical workflow checks using generated data.
-- **OpenML profile:** study execution using the protocol-defined OpenML data population.
-- **Development stage:** development-stage processing and generation of the protocol-lock artifacts.
-- **Confirmation stage:** confirmatory execution under the verified protocol lock.
+## Execution settings
 
-Synthetic-profile outputs are technical checks and are not empirical study findings.
+The registered configuration specifies:
+- 48 independent source families;
+- 12 development and 36 confirmation families;
+- LR and HGB;
+- budgets 20, 50, and 100;
+- five stratified splits and ten random-retention draws;
+- 10,000 bootstrap replicates;
+- Holm adjustment across the twelve primary superiority/equivalence hypotheses;
+- master seed 20261225.
 
-## Development-to-confirmation sequence
+## Results archive
 
-1. Configure the execution profile, stage, and output directory.
-2. Execute the development stage using the OpenML profile.
-3. Preserve the development outputs and protocol-lock artifacts.
-4. Record the resulting lock digest in the execution environment as `STUDY_LOCK_SHA256`.
-5. Execute confirmation with the OpenML profile and confirmation stage.
-6. Verify the execution metadata and integrity manifests before interpreting or archiving the outputs.
+The completed results package is deposited at [Zenodo: 10.5281/zenodo.25626172](https://doi.org/10.5281/zenodo.25626172). The archive is named `retention_study_20261225T024841Z.zip` and contains the generated result tables, diagnostics, source-family and partition records, OpenML listing snapshot, figures, protocol record, and registration metadata.
 
-The exact environment-variable names and runtime controls are defined in the notebook. Do not change protocol-defining settings between the locked development record and confirmation.
+The results archive SHA-256 is:
 
-## Persistent storage
+`cdecc1792c83726c98c58999b2ad4473705f9ee0dd7f36ec8474134fb0d0695f`
 
-Use persistent storage for outputs that must survive a notebook runtime reset. Preserve the complete output directory, including registries, stage-specific outputs, execution metadata, and SHA-256 manifests.
-
-## Run records
-
-Each archived run should retain the executed notebook version, dependency environment, execution metadata, protocol-lock record, and integrity manifest needed to identify the computational state.
+The preregistered protocol is available at [Zenodo: 10.5281/zenodo.25620062](https://doi.org/10.5281/zenodo.25620062).
