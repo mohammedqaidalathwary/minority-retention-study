@@ -44,7 +44,7 @@ The primary results and budget-specific descriptive contrasts are reported in [t
 - Results archive SHA-256: `cdecc1792c83726c98c58999b2ad4473705f9ee0dd7f36ec8474134fb0d0695f`
 - Locked protocol timestamp: `2026-12-25T03:53:40.840589+00:00`
 
-The Zenodo results record contains the complete output archive, including confirmatory and development result tables, cohort and partition records, source-family links, OpenML listing snapshot, exclusion records, diagnostics, sensitivity analyses, figures, protocol record, and external registration metadata.
+The [complete results archive (ZIP)](https://zenodo.org/records/25626172/files/retention_study_20261225T024841Z.zip?download=1) is available directly from Zenodo. It contains confirmatory and development result tables, cohort and partition records, source-family links, the OpenML listing snapshot, exclusion records, diagnostics, sensitivity analyses, figures, the protocol record, and external registration metadata.
 
 ## Citation
 
